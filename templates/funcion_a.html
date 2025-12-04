@@ -1,0 +1,33 @@
+<h2>Función A - Presupuesto de Sueldos</h2>
+
+{% if not cantidad and not resultado %}
+<form method="POST">
+    {% csrf_token %}
+    <label>Cantidad de puestos / categorías:</label>
+    <input type="number" name="cantidad_puestos" min="1" required>
+    <button type="submit">Continuar</button>
+</form>
+{% endif %}
+
+{% if cantidad %}
+<form method="POST">
+    {% csrf_token %}
+    <input type="hidden" name="cantidad_puestos" value="{{ cantidad }}">
+
+    {% for i in indices %}
+        <h3>Puesto {{ i }}</h3>
+        Sueldo: <input type="number" step="0.01" name="sueldo_{{ i }}" required><br>
+        Cantidad trabajadores: <input type="number" name="cant_{{ i }}" required><br><br>
+    {% endfor %}
+
+    <button type="submit">Calcular Presupuesto</button>
+</form>
+{% endif %}
+
+{% if resultado %}
+<hr>
+<h3>{{ resultado }}</h3>
+{% endif %}
+
+<br>
+<a href="{% url 'dashboard' %}"><button>Volver</button></a>

@@ -1,0 +1,39 @@
+<h2>Función B - Cálculos geométricos</h2>
+
+{% if not tipo %}
+    <a href="?tipo=rectangulo"><button>Área de Rectángulo</button></a>
+    <a href="?tipo=prisma"><button>Volumen de Prisma</button></a>
+{% endif %}
+
+{% if tipo == "rectangulo" %}
+<form method="POST">
+    {% csrf_token %}
+    <input type="hidden" name="tipo" value="rectangulo">
+
+    Largo: <input type="number" step="0.01" name="largo" required><br>
+    Ancho: <input type="number" step="0.01" name="ancho" required><br><br>
+
+    <button type="submit">Calcular Área</button>
+</form>
+{% endif %}
+
+{% if tipo == "prisma" %}
+<form method="POST">
+    {% csrf_token %}
+    <input type="hidden" name="tipo" value="prisma">
+
+    Largo: <input type="number" step="0.01" name="largo" required><br>
+    Ancho: <input type="number" step="0.01" name="ancho" required><br>
+    Alto: <input type="number" step="0.01" name="alto" required><br><br>
+
+    <button type="submit">Calcular Volumen</button>
+</form>
+{% endif %}
+
+{% if resultado %}
+<hr>
+<h3>{{ resultado }}</h3>
+{% endif %}
+
+<br>
+<a href="{% url 'dashboard' %}"><button>Volver</button></a>

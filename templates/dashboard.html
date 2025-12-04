@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <!-- Estilos Responsivos -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            margin-top: 50px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+
+            /* Responsive centrado */
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .buttons a button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .buttons a button:hover {
+            background: #1e40af;
+        }
+
+        .logout-btn {
+            background: #ef4444 !important;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c !important;
+        }
+
+        @media (min-width: 720px) {
+            .buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+
+            .buttons a button {
+                width: 260px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bienvenid@ {{ username }}</h1>
+    <p>{{ message }}</p>
+
+    <div class="buttons">
+
+        <!-- Función A siempre visible -->
+        <a href="{% url 'funcion_a' %}">
+            <button>Función A (Presupuesto Sueldos)</button>
+        </a>
+
+        <!-- Función B solo para PRO -->
+        {% if subscription == "pro" %}
+        <a href="{% url 'funcion_b' %}">
+            <button>Función B (Área / Volumen)</button>
+        </a>
+        {% endif %}
+
+        <!-- Cerrar sesión -->
+        <a href="{% url 'logout' %}">
+            <button class="logout-btn">Cerrar sesión</button>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
+
+
